@@ -1,0 +1,126 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><title>Drapé · 在线试衣间</title>
+<link rel="stylesheet" href="plates/studio.css">
+</head><body>
+<header>
+ <div class="logo">Drapé</div><div class="name">在线试衣间</div><button class="info" id="about" title="样片与分层说明">Nano Banana 3 <i data-ico="info"></i></button>
+ <div id="modelChoices" role="group" aria-label="切换试衣模特" aria-busy="true">
+  <button data-model="female" aria-pressed="true" disabled><canvas width="80" height="80" aria-hidden="true"></canvas>女模特</button>
+  <button data-model="male" aria-pressed="false" disabled><canvas width="80" height="80" aria-hidden="true"></canvas>男模特</button>
+ </div>
+ <div class="spacer"></div>
+ <button id="new" class="btn" aria-label="新建分层" title="新建分层"><i data-ico="plus"></i><span>新建分层</span></button><button class="btn primary" id="save" aria-label="导出文件" title="导出文件"><i data-ico="down"></i><span>导出<span class="long">文件</span></span></button>
+</header>
+<main>
+ <article>
+  <div class="views" role="group" aria-label="预览方式">
+   <button data-view="book" id="bookTab" aria-pressed="false" hidden><i data-ico="photo"></i>电商造型</button>
+   <button data-view="compare" aria-pressed="true"><i data-ico="compare"></i>试穿对比</button>
+   <button data-view="spread"><i data-ico="stack"></i>分层展开</button>
+   <button data-view="only"><i data-ico="focus"></i>单层查看</button>
+  </div>
+  <section id="workspace" aria-label="照片与分层预览">
+   <div id="book" hidden>
+    <div id="bookFrame"><canvas id="bookCanvas" class="swipe" width="1094" height="887" aria-label="全身造型与服装细节"></canvas></div>
+   </div>
+   <div id="full">
+    <div class="portrait"><div class="checker" id="photoBox"><canvas id="mix" hidden></canvas><canvas id="compositePreview" aria-label="合成预览"></canvas></div><div class="cap" id="caption">合成预览</div></div>
+    <div id="deck"></div>
+   </div>
+   <div id="diff" class="pair" hidden><figure><div class="window"><img id="before" alt="原始照片"></div><figcaption id="beforeLabel">原始照片</figcaption></figure><figure id="lookCard"><div class="window" id="wornCard"><canvas class="checker" id="after"></canvas></div>
+    <figcaption class="lookNav"><button id="backLook" aria-label="上一款" title="上一款"><i data-ico="left"></i></button><span id="afterTitle" aria-live="polite">图层合成</span><button id="nextLook" aria-label="下一款" title="下一款"><i data-ico="right"></i></button></figcaption></figure></div>
+   <div id="isolate" hidden><div id="singleFrame" class="checker"><canvas id="solo"></canvas></div><div class="cap" id="spec"></div></div>
+   <div id="busy" role="status">正在读取透明图层…</div>
+  </section>
+  <div class="controls">
+   <div id="bookTools" class="island" hidden>
+    <button id="bookPrev" aria-label="上一款"><i data-ico="left"></i></button>
+    <span id="bookName" aria-live="polite"></span>
+    <button id="bookNext" aria-label="下一款"><i data-ico="right"></i></button>
+    <button id="bookSave" title="下载全身造型图" aria-label="下载全身造型图"><i data-ico="down"></i><span>保存造型</span></button>
+   </div>
+   <div id="gaptools" class="island"><button id="shut" title="合拢图层"><i data-ico="collapse"></i>合拢</button><input id="distance" aria-label="图层展开程度" type="range" min="0" max="100" value="100"><button id="open">展开<i data-ico="expand"></i></button></div>
+   <div id="solotools" class="island" hidden><button id="prev" aria-label="上一层"><i data-ico="left"></i></button><button id="fit" aria-pressed="false">放大主体</button><button id="basecolor">深色底</button><button id="next" aria-label="下一层"><i data-ico="right"></i></button></div>
+   <div id="comparetools" class="island" hidden><button id="detail" aria-pressed="false"><i data-ico="focus"></i><span>看穿着细节</span></button><button id="hold"><i data-ico="compare"></i><span>按住看原图</span></button></div>
+  </div>
+  <footer><span id="source">Gemini 网页版</span><label class="motionPref"><input id="cardMotion" type="checkbox" role="switch">切卡动效</label><span id="pixels"></span></footer>
+ </article>
+ <aside>
+  <section id="fittingBar" hidden>
+   <button id="openFit"><b>身材与尺码</b><span id="fitStatus">调整模特，选择试穿码</span><i data-ico="right"></i></button>
+   <button id="naturalBody" hidden>恢复原始比例</button>
+   <div class="tryExamples" id="tryExamples"><span>网图实测</span><button id="demoRib">针织衫</button><button id="demoBelt">阔腿裤</button><button id="returnLooks" hidden>返回衣橱</button></div>
+  </section>
+  <div id="customAction" hidden><button class="btn" id="tryCustom"><i data-ico="plus"></i>试穿自己的衣服</button></div>
+  <div id="menswear" hidden>
+   <div class="menTabs" role="group" aria-label="男装系列">
+    <button id="menNew" aria-pressed="true">电商造型</button>
+    <button id="menClassic" aria-pressed="false">经典工装</button>
+   </div>
+   <section id="menCatalog" aria-label="男装衣橱">
+    <div class="menBar"><button id="menAll"><i data-ico="grid"></i>全部 12 套</button>
+     <button id="menPose" title="换一套造型与姿势"><span id="menPoseText" aria-live="polite"></span><i data-ico="right"></i></button>
+    </div>
+    <div class="menTag"><b>上衣</b><span id="menUpperName"></span></div>
+    <div id="menUppers" class="menRack" role="group" aria-label="男装上衣"></div>
+    <div class="menTag"><b>下装</b><span id="menLowerName"></span></div>
+    <div id="menLowers" class="menRack" role="group" aria-label="男装下装"></div>
+   </section>
+   <div id="menColors" hidden>
+    <div class="line"><b>工装外套</b><div id="maleTop" role="group" aria-label="工装外套颜色"></div></div>
+    <div class="line"><b>休闲长裤</b><div id="maleBottom" role="group" aria-label="休闲长裤颜色"></div></div>
+   </div>
+  </div>
+  <div id="swatches" hidden>
+   <div class="line strip">
+    <div class="categories" role="group" aria-label="换装部位">
+     <button data-category="2" aria-pressed="true">上衣 <small>6</small></button>
+     <button data-category="3" aria-pressed="false">下装 <small>4</small></button>
+    </div>
+    <button class="btn" id="tryOwn"><i data-ico="plus"></i>试穿自己的衣服</button>
+   </div>
+   <div class="styles" id="topChoices" role="group" aria-label="上衣款式"></div>
+   <div class="styles" id="bottomChoices" role="group" aria-label="下装款式" hidden></div>
+   <div class="styling">
+    <label for="styling">模特造型</label>
+    <select id="styling">
+     <option value="auto">电商造型 · 随搭配</option>
+     <optgroup label="自选配饰 · 使用基础站姿">
+      <option value="plain">自然站姿 · 无配饰</option>
+      <option value="pearl">珍珠耳钉</option>
+      <option value="bag">手提皮包 · 金耳环</option>
+      <option value="shades">手持墨镜 · 珍珠耳钉</option>
+     </optgroup>
+    </select>
+   </div>
+   <div class="closetTools">
+    <button id="plain" data-style="base" aria-pressed="false">打底背心</button>
+    <button id="gallery"><i data-ico="grid"></i>全部 24 套</button>
+    <button id="shuffle" title="随机更换上下装"><i data-ico="shuffle"></i>换一套</button>
+   </div>
+  </div>
+  <section id="bookChoices" hidden>
+   <h2 id="bookHeading">搭配下装</h2>
+   <div id="bookPairs"></div>
+   <button id="editStyle" class="btn"><i data-ico="stack"></i>编辑图层与配饰</button>
+   <p>试穿对比和分层展开沿用这套造型。自选配饰时会切换到基础站姿。</p>
+  </section>
+  <div class="line heading"><h1>图层 <span id="count"></span></h1><button id="restore" title="恢复所有图层及顺序"><i data-ico="reset"></i>重置</button></div>
+  <div id="layers"></div>
+  <div class="edit">
+   <div class="line"><b id="selected"></b><div class="line"><button id="up" title="上移一层" aria-label="上移一层"><i data-ico="up"></i></button><button id="down" title="下移一层" aria-label="下移一层"><i data-ico="lower"></i></button></div></div>
+   <label for="alpha" class="line"><span>不透明度</span><output id="val">100%</output></label>
+   <input type="range" min="0" max="100" value="100" id="alpha">
+   <div class="line actions"><button class="btn" id="swap"><i data-ico="swap"></i>替换图层</button><button class="btn" id="dl"><i data-ico="down"></i>下载 PNG</button></div>
+   <p id="hint">点眼睛隐藏图层。替换时请选择同尺寸、已对齐的图片。</p>
+  </div>
+ </aside>
+</main>
+<dialog id="dialog"><div class="line head"><h2 id="title"></h2><button id="close" aria-label="关闭"><i data-ico="x"></i></button></div><div id="content"></div><p id="error" role="alert" hidden></p></dialog>
+<input id="picture" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+<input id="batch" type="file" multiple accept="image/png,image/webp,image/jpeg" hidden>
+<input id="garment" type="file" accept="image/webp,image/png,image/jpeg" hidden>
+<input id="replacement" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+<div id="toast" hidden role="status"></div>
+<script src="overlap.js"></script><script src="cards.js"></script><script src="plates/io.js"></script><script src="plates/guide.js"></script><script src="plates/lookbook.js"></script><script src="vision/vision_bundle.js"></script><script src="plates/fit.js"></script><script src="plates/transfer.js"></script><script src="plates/collections.js"></script><script src="plates/menswear.js"></script><script src="plates/room.js"></script><script src="plates/studio.js"></script></body></html>

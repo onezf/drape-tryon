@@ -1,0 +1,25 @@
+# Local configuration and editor state
+.env
+.env.*
+*.local
+*.pem
+*.key
+*.log
+.DS_Store
+._*
+Thumbs.db
+/.*/
+!/.github/
+
+# Dependencies and build output
+node_modules/
+coverage/
+dist/
+/Drape*.html
+
+# Personal photos and exports
+/uploads/
+/photos/
+/exports/
+*.psd
+*.zip

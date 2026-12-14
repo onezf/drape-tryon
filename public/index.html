@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:,">
+<title>Drapé · 在线试衣间</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+ <div class="bar">
+  <div class="wordmark"><strong>Drapé</strong><span>在线试衣间</span></div>
+  <div id="modes" role="group" aria-label="试衣视图">
+   <button id="naturalMode" data-icon="spark" aria-pressed="true">自然试穿</button>
+   <button id="editMode" data-icon="layers" aria-pressed="false">图层编辑</button>
+  </div>
+  <div class="toptools">
+   <button class="icon" id="undo" data-icon="undo" title="撤销 (⌘Z)" aria-label="撤销" disabled></button>
+   <button class="icon" id="redo" data-icon="redo" title="重做 (⇧⌘Z)" aria-label="重做" disabled></button>
+   <span class="divider"></span>
+   <button id="looks" data-icon="book">搭配册</button>
+   <button id="export" class="black" data-icon="download">导出图片</button>
+  </div>
+ </div>
+</header>
+<main>
+ <section id="studio" aria-label="试穿预览">
+  <canvas id="stage" aria-label="试衣画布，选中图层后可拖动调整位置"></canvas>
+  <div class="float tl"><button id="personal" data-icon="camera">拍照试衣</button><button id="portrait" data-icon="person" class="icon" title="更换人像" aria-label="更换人像"></button></div>
+  <div class="float tr"><button id="cardMotion" type="button" class="icon" aria-label="切卡动效"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="4" width="11" height="16" rx="2" transform="rotate(8 14.5 12)"/><path d="M7 6 4.5 7q-2 .6-1.5 2.5L6 20q.5 1.5 2.5 1l2-.5"/></svg></button><button id="expand" class="icon" data-icon="expand" title="放大预览" aria-label="放大预览"></button></div>
+  <div class="float bl"><button id="compare" data-icon="compare" title="按住查看原图">按住对比</button></div>
+  <div class="float br"><button id="shuffle" data-icon="shuffle">随机搭配</button></div>
+  <div class="float wait-render" hidden><button class="black" data-icon="spark" id="generatePhoto">生成试穿效果</button></div>
+  <aside id="inspector" hidden></aside>
+  <span id="loading">正在准备试衣间…</span>
+ </section>
+ <section id="right" aria-label="穿搭编辑">
+  <div class="catalog">
+   <div class="row"><h1>单品衣橱</h1><div class="catalog-actions"><button id="sizeBtn" data-icon="tape"><span>推荐尺码</span></button><button id="upload" class="outline" data-icon="upload">上传单品</button></div></div><div id="chosenSizes" hidden></div>
+   <div class="tabs" role="group" aria-label="衣橱分类">
+    <button data-tab="top" class="active">上衣</button>
+    <button data-tab="bottom">下装</button>
+    <button data-tab="bg">背景</button>
+    <button data-tab="mine">我的上传</button>
+   </div>
+   <div id="grid"></div>
+  </div>
+  <div id="stack">
+    <div class="row"><h2>穿搭图层</h2><button id="add" data-icon="plus">添加图层</button></div>
+    <div id="layers"></div>
+  </div>
+  <div class="ctas">
+    <button id="save" data-icon="heart" class="outline">保存搭配</button>
+    <button id="ai" data-icon="spark" class="black">AI 试穿与分层</button>
+  </div>
+ </section>
+</main>
+<dialog id="dialog" aria-labelledby="dTitle">
+ <div class="row"><h2 id="dTitle"></h2><button data-icon="x" aria-label="关闭" id="dClose" class="icon"></button></div>
+ <div id="body"></div>
+</dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<input type="file" accept="image/png,image/jpeg,image/webp" id="file" hidden>
+<noscript>请启用 JavaScript 以使用试衣间。</noscript>
+<script src="catalog.js"></script>
+<script src="overlap.js"></script><script src="cards.js"></script>
+<script src="natural.js"></script>
+<script src="size.js"></script>
+<script src="sizing-ui.js"></script>
+<script src="personal.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

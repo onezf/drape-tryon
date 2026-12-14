@@ -1,0 +1,11 @@
+* text=auto
+*.command text eol=lf
+*.task binary
+*.tflite binary
+*.wasm binary
+*.png binary
+*.jpg binary
+*.webp binary
+public/vision/* linguist-vendored
+public/plates/io.js linguist-vendored
+public/vision/NOTICE -text

@@ -1,0 +1,16 @@
+{
+  "name": "drape-fitting-room",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node server.mjs",
+    "start": "node server.mjs",
+    "test": "node --test",
+    "build": "node build-plates.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "description": "Drapé 在线试衣间，支持男女装搭配、透明图层编辑和相邻尺码对比。"
+}
